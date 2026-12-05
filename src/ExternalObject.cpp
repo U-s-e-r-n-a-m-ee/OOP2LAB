@@ -14,7 +14,7 @@ void SolarStorm::interact(CommandCenter& center, Station& station) {
         else if (mod.getCategory() == "Energy") eng.apply(mod, strength_);
         else if (mod.getCategory() == "Research") sci.apply(mod, strength_);
     }
-    std::cout << "Солнечная буря повредила модули.\n";
+    std::cout << "SolarStorm damaged modules.\n";
 }
 
 MeteorShower::MeteorShower(int strength) : ExternalObject("MeteorShower", strength) {}
@@ -23,7 +23,7 @@ void MeteorShower::interact(CommandCenter& center, Station& station) {
     for (auto& mod : station) {
         mod.damage(strength_);
     }
-    std::cout << "Метеоритный поток вызвал физические повреждения.\n";
+    std::cout << "MeteorShower caused physical damage.\n";
     center.processRemovals();
 }
 
@@ -31,7 +31,7 @@ CargoContainer::CargoContainer(int strength) : ExternalObject("CargoContainer", 
 
 void CargoContainer::interact(CommandCenter& center, Station& station) {
     center += strength_;
-    std::cout << "Грузовой контейнер доставил ресурсы.\n";
+    std::cout << "CargoContainer delivered resources.\n";
 }
 
 SpaceAnomaly::SpaceAnomaly(int strength) : ExternalObject("SpaceAnomaly", strength) {}
@@ -43,7 +43,7 @@ void SpaceAnomaly::interact(CommandCenter& center, Station& station) {
     for (auto& mod : station) {
         if (i == targetIdx) {
             mod.repair(strength_ * 2);
-            std::cout << "Аномалия восстановила модуль " << mod.getId() << ".\n";
+            std::cout << "SpaceAnomaly repaired module " << mod.getId() << ".\n";
             break;
         }
         ++i;

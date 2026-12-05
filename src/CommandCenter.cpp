@@ -1,4 +1,5 @@
 #include "CommandCenter.h"
+#include <ciso646>
 
 CommandCenter::CommandCenter(int maxModules)
     : station_(std::make_unique<Station>(maxModules)), resources_(0) {
@@ -23,14 +24,14 @@ void CommandCenter::transferEnergy(int fromId, int toId) {
         Module& to = station_->findById(toId);
         if (from.getCategory() == "Energy" and from.isActive()) {
             from >> to;
-            std::cout << "Энергия передана от " << fromId << " к " << toId << "\n";
+            std::cout << "Energy transferred from " << fromId << " to " << toId << "\n";
         }
         else {
-            std::cout << "Модуль-источник не может передавать энергию.\n";
+            std::cout << "Source module cannot transfer energy.\n";
         }
     }
     catch (const std::exception& e) {
-        std::cout << "Ошибка передачи: " << e.what() << "\n";
+        std::cout << "Transfer error: " << e.what() << "\n";
     }
 }
 
@@ -41,14 +42,14 @@ void CommandCenter::addModule(std::unique_ptr<Module> mod) {
 
 void CommandCenter::onModuleEvent(const ModuleEvent& event) {
     if (event.type == EventType::Destroyed) {
-        std::cout << "Центр: Модуль " << event.moduleId << " уничтожен! Запланировано удаление.\n";
+        std::cout << "Center: Module " << event.moduleId << " destroyed! Removal scheduled.\n";
         station_->markForRemoval(event.moduleId);
     }
     else if (event.type == EventType::Damaged) {
-        std::cout << "Центр: Модуль " << event.moduleId << " получил урон " << event.damage << ".\n";
+        std::cout << "Center: Module " << event.moduleId << " took " << event.damage << " damage.\n";
     }
     else if (event.type == EventType::Activated) {
-        std::cout << "Центр: Модуль " << event.moduleId << " активирован.\n";
+        std::cout << "Center: Module " << event.moduleId << " activated.\n";
     }
 }
 

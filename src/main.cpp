@@ -1,12 +1,8 @@
 #include "CommandCenter.h"
 #include "ExternalObject.h"
 #include <iostream>
-#include <windows.h>
 
 int main() {
-    SetConsoleCP(65001);
-    SetConsoleOutputCP(65001);
-
     CommandCenter center(10);
     StandardModuleFactory stdFactory;
 
@@ -14,7 +10,7 @@ int main() {
     center.addModule(stdFactory.createSolarModule());
     center.addModule(stdFactory.createBiologyLab());
 
-    std::cout << "Станция собрана. Окружение EarthOrbit.\n";
+    std::cout << "Station assembled. Environment set to EarthOrbit.\n";
     center.setEnvironment(std::make_unique<EarthOrbit>());
     center.tick(1);
 
@@ -22,30 +18,30 @@ int main() {
         mod.activate();
     }
 
-    std::cout << "\nОкружение сменено на DeepSpace.\n";
+    std::cout << "\nEnvironment changed to DeepSpace.\n";
     center.setEnvironment(std::make_unique<DeepSpace>());
     center.tick(2);
     center.tick(3);
 
-    std::cout << "\nВзаимодействие с SolarStorm.\n";
+    std::cout << "\nInteraction with SolarStorm.\n";
     SolarStorm storm(20);
     storm.interact(center, center.getStation());
 
-    std::cout << "\nВзаимодействие с CargoContainer.\n";
+    std::cout << "\nInteraction with CargoContainer.\n";
     CargoContainer cargo(50);
     cargo.interact(center, center.getStation());
-    std::cout << "Ресурсов в центре: " << center.getResources() << "\n";
+    std::cout << "Center resources: " << center.getResources() << "\n";
 
-    std::cout << "\nПередача энергии от Solar к Bio.\n";
+    std::cout << "\nTransferring energy from Solar to Bio.\n";
     center.transferEnergy(2, 3);
 
-    std::cout << "\nВзаимодействие с MeteorShower.\n";
+    std::cout << "\nInteraction with MeteorShower.\n";
     MeteorShower meteor(100);
     meteor.interact(center, center.getStation());
 
-    std::cout << "Размер станции после удаления разрушенных модулей: " << center.getStation().size() << "\n";
+    std::cout << "Station size after removals: " << center.getStation().size() << "\n";
 
-    std::cout << "\nОкружение сменено на AsteroidField.\n";
+    std::cout << "\nEnvironment changed to AsteroidField.\n";
     center.setEnvironment(std::make_unique<AsteroidField>());
     center.tick(4);
 
