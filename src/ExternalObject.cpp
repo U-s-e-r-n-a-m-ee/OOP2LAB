@@ -24,6 +24,7 @@ void MeteorShower::interact(CommandCenter& center, Station& station) {
         mod.damage(strength_);
     }
     std::cout << "Метеоритный поток вызвал физические повреждения.\n";
+    center.processRemovals();
 }
 
 CargoContainer::CargoContainer(int strength) : ExternalObject("CargoContainer", strength) {}
@@ -36,6 +37,7 @@ void CargoContainer::interact(CommandCenter& center, Station& station) {
 SpaceAnomaly::SpaceAnomaly(int strength) : ExternalObject("SpaceAnomaly", strength) {}
 
 void SpaceAnomaly::interact(CommandCenter& center, Station& station) {
+    if (station.size() == 0) return;
     int targetIdx = strength_ % station.size();
     int i = 0;
     for (auto& mod : station) {

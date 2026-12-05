@@ -29,16 +29,14 @@ public:
     virtual ~Environment() = default;
     virtual std::string getName() const = 0;
     virtual double getConsumptionModifier() const = 0;
-    virtual int getExtraDamage() const = 0;
-    virtual void applyEffect(Station& station, int tick) = 0;
+    virtual void applyEffect(Module& module, int tick) = 0;
 };
 
 class EarthOrbit : public Environment {
 public:
     std::string getName() const override { return "EarthOrbit"; }
     double getConsumptionModifier() const override { return 1.0; }
-    int getExtraDamage() const override { return 0; }
-    void applyEffect(Station& station, int tick) override;
+    void applyEffect(Module& module, int tick) override;
 };
 
 class DeepSpace : public Environment {
@@ -50,16 +48,14 @@ public:
     DeepSpace();
     std::string getName() const override { return "DeepSpace"; }
     double getConsumptionModifier() const override { return 1.5; }
-    int getExtraDamage() const override { return 5; }
-    void applyEffect(Station& station, int tick) override;
+    void applyEffect(Module& module, int tick) override;
 };
 
 class AsteroidField : public Environment {
 public:
     std::string getName() const override { return "AsteroidField"; }
     double getConsumptionModifier() const override { return 1.2; }
-    int getExtraDamage() const override { return 15; }
-    void applyEffect(Station& station, int tick) override;
+    void applyEffect(Module& module, int tick) override;
 };
 
 class EnvironmentProxy : public Environment {
@@ -69,7 +65,6 @@ public:
     explicit EnvironmentProxy(std::unique_ptr<Environment> env);
     std::string getName() const override;
     double getConsumptionModifier() const override;
-    int getExtraDamage() const override;
-    void applyEffect(Station& station, int tick) override;
+    void applyEffect(Module& module, int tick) override;
     bool canApplyEffect(const Module& module) const;
 };

@@ -17,13 +17,12 @@ CommandCenter& CommandCenter::operator+=(int amount) {
 
 int CommandCenter::getResources() const { return resources_; }
 
-void CommandCenter::transferEnergy(int fromId, int toId, int amount) {
+void CommandCenter::transferEnergy(int fromId, int toId) {
     try {
         Module& from = station_->findById(fromId);
         Module& to = station_->findById(toId);
         if (from.getCategory() == "Energy" and from.isActive()) {
-            from.getConsumption().setValue(from.getConsumption().getValue() + amount * 0.1);
-            to.repair(amount);
+            from >> to;
             std::cout << "Энергия передана от " << fromId << " к " << toId << "\n";
         }
         else {
@@ -55,7 +54,14 @@ void CommandCenter::onModuleEvent(const ModuleEvent& event) {
 
 void CommandCenter::tick(int tickNum) {
     if (environment_) {
-        environment_->applyEffect(*station_, tickNum);
+        for (auto& mod : *station_) {
+            environment_->applyEffect(mod, tickNum);
+            mod.generateEnergy(5.0);
+        }
         station_->processPendingRemovals();
     }
+}
+
+void CommandCenter::processRemovals() {
+    station_->processPendingRemovals();
 }

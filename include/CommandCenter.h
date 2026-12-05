@@ -17,8 +17,9 @@ public:
     void setEnvironment(std::unique_ptr<Environment> env);
     CommandCenter& operator+=(int amount);
     int getResources() const;
-    void transferEnergy(int fromId, int toId, int amount);
+    void transferEnergy(int fromId, int toId);
     void addModule(std::unique_ptr<Module> mod);
     void onModuleEvent(const ModuleEvent& event) override;
     void tick(int tickNum);
+    void processRemovals();
 };

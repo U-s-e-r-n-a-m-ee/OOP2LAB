@@ -1,17 +1,12 @@
 #pragma once
+#include <ciso646>
 #include <string>
 #include <memory>
 #include <vector>
 #include <stdexcept>
 #include <algorithm>
 
-enum class EventType {
-    Activated,
-    Deactivated,
-    Damaged,
-    Destroyed,
-    EnergyConsumed
-};
+enum class EventType { Activated, Deactivated, Damaged, Destroyed, EnergyConsumed };
 
 struct ModuleEvent {
     EventType type;
@@ -59,10 +54,6 @@ public:
         if (value_ < 0.0) throw std::invalid_argument("Energy consumption must be non-negative");
     }
     double getValue() const { return value_; }
-    void setValue(double value) {
-        if (value < 0.0) throw std::invalid_argument("Energy consumption must be non-negative");
-        value_ = value;
-    }
 private:
     double value_;
 };
@@ -96,12 +87,14 @@ public:
     bool isActive() const;
     void setPosition(int pos);
     int getPosition() const;
+    double getStoredEnergy() const;
 
     void activate();
     void deactivate();
     void setState(ModuleState state);
     void damage(int amount);
     void repair(int amount);
+    void generateEnergy(double amount);
 
     Module& operator-(int damageAmount);
     Module& operator+(int repairAmount);
@@ -126,6 +119,7 @@ protected:
     ModuleState state_;
     bool active_;
     int position_;
+    double storedEnergy_;
     static int nextId_;
     std::vector<IObserver*> observers_;
 };

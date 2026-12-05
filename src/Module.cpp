@@ -7,7 +7,7 @@ Module::Module(int id, std::string name, std::string category, Durability durabi
     : id_(id), name_(std::move(name)), category_(std::move(category)),
     durability_(std::move(durability)), consumption_(std::move(consumption)),
     capacity_(std::move(capacity)), efficiency_(efficiency),
-    state_(ModuleState::Operational), active_(false), position_(-1) {
+    state_(ModuleState::Operational), active_(false), position_(-1), storedEnergy_(0.0) {
 }
 
 int Module::generateId() { return nextId_++; }
@@ -22,6 +22,7 @@ ModuleState Module::getState() const { return state_; }
 bool Module::isActive() const { return active_; }
 void Module::setPosition(int pos) { position_ = pos; }
 int Module::getPosition() const { return position_; }
+double Module::getStoredEnergy() const { return storedEnergy_; }
 
 void Module::activate() {
     if (state_ == ModuleState::Operational and durability_.getCurrent() > 0) {
@@ -62,6 +63,12 @@ void Module::repair(int amount) {
     }
 }
 
+void Module::generateEnergy(double amount) {
+    if (category_ == "Energy" and active_) {
+        storedEnergy_ += amount;
+    }
+}
+
 Module& Module::operator-(int damageAmount) {
     damage(damageAmount);
     return *this;
@@ -73,9 +80,12 @@ Module& Module::operator+(int repairAmount) {
 }
 
 Module& Module::operator>>(Module& target) {
-    double transfer = consumption_.getValue();
-    target.repair(static_cast<int>(transfer * 2));
-    notify({ EventType::EnergyConsumed, id_, 0 });
+    double transfer = std::min(storedEnergy_, 15.0);
+    if (transfer > 0.0) {
+        storedEnergy_ -= transfer;
+        target.repair(static_cast<int>(transfer));
+        notify({ EventType::EnergyConsumed, id_, 0 });
+    }
     return target;
 }
 

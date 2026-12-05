@@ -13,7 +13,6 @@ public:
 
     void addModule(std::unique_ptr<Module> module);
     void removeById(int id);
-    void moveModule(int fromIndex, int toIndex);
     Module& findById(int id);
     void markForRemoval(int id);
     void processPendingRemovals();

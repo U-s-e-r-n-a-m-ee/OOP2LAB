@@ -37,22 +37,6 @@ void Station::removeById(int id) {
     }
 }
 
-void Station::moveModule(int fromIndex, int toIndex) {
-    if (fromIndex < 0 or fromIndex >= static_cast<int>(modules_.size()) or
-        toIndex < 0 or toIndex >= static_cast<int>(modules_.size())) {
-        throw std::out_of_range("Index out of range");
-    }
-    auto it = modules_.begin();
-    std::advance(it, fromIndex);
-    std::unique_ptr<Module> tmp = std::move(*it);
-    modules_.erase(it);
-
-    auto target = modules_.begin();
-    std::advance(target, toIndex);
-    modules_.insert(target, std::move(tmp));
-    updatePositions();
-}
-
 Module& Station::findById(int id) {
     for (auto& m : modules_) {
         if (m->getId() == id) return *m;
