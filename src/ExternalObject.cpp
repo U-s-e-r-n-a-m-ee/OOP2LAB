@@ -1,0 +1,49 @@
+#include "ExternalObject.h"
+#include "CommandCenter.h"
+#include "Environment.h"
+#include <iostream>
+
+SolarStorm::SolarStorm(int strength) : ExternalObject("SolarStorm", strength) {}
+
+void SolarStorm::interact(CommandCenter& center, Station& station) {
+    ResidentialStrategy res;
+    EnergyStrategy eng;
+    ResearchStrategy sci;
+    for (auto& mod : station) {
+        if (mod.getCategory() == "Residential") res.apply(mod, strength_);
+        else if (mod.getCategory() == "Energy") eng.apply(mod, strength_);
+        else if (mod.getCategory() == "Research") sci.apply(mod, strength_);
+    }
+    std::cout << "Солнечная буря повредила модули.\n";
+}
+
+MeteorShower::MeteorShower(int strength) : ExternalObject("MeteorShower", strength) {}
+
+void MeteorShower::interact(CommandCenter& center, Station& station) {
+    for (auto& mod : station) {
+        mod.damage(strength_);
+    }
+    std::cout << "Метеоритный поток вызвал физические повреждения.\n";
+}
+
+CargoContainer::CargoContainer(int strength) : ExternalObject("CargoContainer", strength) {}
+
+void CargoContainer::interact(CommandCenter& center, Station& station) {
+    center += strength_;
+    std::cout << "Грузовой контейнер доставил ресурсы.\n";
+}
+
+SpaceAnomaly::SpaceAnomaly(int strength) : ExternalObject("SpaceAnomaly", strength) {}
+
+void SpaceAnomaly::interact(CommandCenter& center, Station& station) {
+    int targetIdx = strength_ % station.size();
+    int i = 0;
+    for (auto& mod : station) {
+        if (i == targetIdx) {
+            mod.repair(strength_ * 2);
+            std::cout << "Аномалия восстановила модуль " << mod.getId() << ".\n";
+            break;
+        }
+        ++i;
+    }
+}
